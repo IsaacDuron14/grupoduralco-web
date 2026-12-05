@@ -40,7 +40,7 @@
 <li><a href="/guacamaya">Guacamaya Design</a>: mobiliario urbano, playgrounds, grama sintética y espacios recreativos.</li>
 </ul>
 <h2>Servicios</h2>
-<ul><li><a href="/pernos-de-anclaje">Pernos de anclaje ASTM F1554</a></li><li><a href="/estructuras-metalicas">Estructuras metálicas y naves industriales</a></li><li><a href="/mecanizado-cnc">Mecanizado CNC en San Pedro Sula</a></li><li><a href="/repuestos-industriales">Repuestos y equipos industriales</a></li><li><a href="/mobiliario-urbano">Mobiliario urbano, playgrounds y grama sintética</a></li></ul>
+<ul><li><a href="/pernos-de-anclaje">Pernos de anclaje ASTM F1554</a></li><li><a href="/estructuras-metalicas">Estructuras metálicas y naves industriales</a></li><li><a href="/montaje-trituracion">Montaje de líneas de trituración en Centroamérica</a></li><li><a href="/mecanizado-cnc">Mecanizado CNC en San Pedro Sula</a></li><li><a href="/repuestos-industriales">Repuestos y equipos industriales</a></li><li><a href="/mobiliario-urbano">Mobiliario urbano, playgrounds y grama sintética</a></li></ul>
 <h2>Proyectos</h2>
 <ul><li>Puente metálico modular</li><li>Techado metálico para cancha multiuso</li><li>Nave industrial en estructura metálica</li><li>Módulo skid para proceso industrial</li><li>Transportador sanitario en acero inoxidable</li><li>Edificación comercial en estructura mixta</li><li>Espacio recreativo y deportivo comunitario</li><li>Pavimentación y urbanización vial</li></ul>
 <h2>Capacidades</h2>
@@ -383,6 +383,9 @@ a:hover{color:inherit;opacity:.8}
             <span style="display:flex;align-items:center;gap:7px;padding:6px 10px;background:#E4E9ED;font-size:12px;font-weight:500"><span style="width:7px;height:7px;background:{{ dv.color }}"></span>{{ dv.name }}</span>
           </sc-for>
         </div>
+        <sc-if value="{{ mp.hasPage }}" hint-placeholder-val="{{ false }}">
+          <a href="{{ mp.page }}" style="height:48px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1.5px solid #071626;color:#071626;font-family:Manrope,sans-serif;font-weight:700;font-size:15px"><span>Ver el servicio de montaje de trituración</span><span>→</span></a>
+        </sc-if>
         <a href="/cotizar" onClick="{{ closeModal }}" style="margin-top:auto;height:52px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#C99A2E;color:#071626;font-family:Manrope,sans-serif;font-weight:700;font-size:15px;white-space:nowrap"><span>Cotizar un proyecto similar</span><span>→</span></a>
         <span style="font-size:12px;color:#4E5C68">Por confidencialidad no se publican cliente ni ubicación.</span>
       </div>
@@ -576,7 +579,7 @@ a:hover{color:inherit;opacity:.8}
       </div>
       <div style="display:flex;flex-direction:column;gap:12px;font-size:14px">
         <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:#6F7C87">GRUPO</span>
-        <a href="#divisiones">Grupo Duralco</a><a href="#capacidades">Capacidades</a><a href="#proyectos">Proyectos</a><a href="/pernos-de-anclaje">Pernos de anclaje</a><a href="/estructuras-metalicas">Estructuras metálicas</a><a href="/mecanizado-cnc">Mecanizado CNC</a><a href="/repuestos-industriales">Repuestos industriales</a><a href="/mobiliario-urbano">Mobiliario urbano</a><a href="./nosotros.html">Historia</a><a href="/trabaja">Trabaje con nosotros</a><a href="#contacto">Contacto</a>
+        <a href="#divisiones">Grupo Duralco</a><a href="#capacidades">Capacidades</a><a href="#proyectos">Proyectos</a><a href="/pernos-de-anclaje">Pernos de anclaje</a><a href="/estructuras-metalicas">Estructuras metálicas</a><a href="/montaje-trituracion">Montaje de trituración</a><a href="/mecanizado-cnc">Mecanizado CNC</a><a href="/repuestos-industriales">Repuestos industriales</a><a href="/mobiliario-urbano">Mobiliario urbano</a><a href="./nosotros.html">Historia</a><a href="/trabaja">Trabaje con nosotros</a><a href="#contacto">Contacto</a>
       </div>
       <div style="display:flex;flex-direction:column;gap:12px;font-size:14px">
         <span style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:#6F7C87">CONTACTO</span>
@@ -621,7 +624,7 @@ const FILTERS = ['Todos', 'Construcción', 'Obra Civil', 'Estructuras', 'Montaje
 const P = './assets/proyectos/';
 const PROJECTS = [
   { id: 'p10', title: 'Montaje de línea de trituración', cats: ['Estructuras', 'Montajes', 'Manufactura'], divs: ['dc', 'cb'], feature: true, sector: 'Industrial · Agregados · Minería',
-    imgs: ['trituracion-1.jpeg', 'trituracion-2.jpeg', 'trituracion-3.jpeg', 'trituracion-4.jpeg', 'trituracion-5.jpeg', 'trituracion-6.jpeg', 'trituracion-7.jpeg', 'trituracion-8.jpeg'], pos: 'center 45%',
+    page: '/montaje-trituracion', imgs: ['trituracion-1.jpeg', 'trituracion-2.jpeg', 'trituracion-3.jpeg', 'trituracion-4.jpeg', 'trituracion-5.jpeg', 'trituracion-6.jpeg', 'trituracion-7.jpeg', 'trituracion-8.jpeg'], pos: 'center 45%',
     summary: 'Montaje de estructuras de soporte y galerías para bandas transportadoras en una planta de trituración en operación.',
     desc: 'Montaje de estructuras de acero y galerías para bandas transportadoras de una línea de trituración, con izaje por grúa, andamios, trabajo en alturas y trabajos en turno nocturno para cumplir los tiempos de la planta.',
     scope: ['Montaje de estructuras de soporte en acero', 'Galerías y pasarelas para bandas transportadoras', 'Izaje de secciones con grúa', 'Trabajo en altura con andamios y arnés'] },
@@ -838,7 +841,7 @@ class Component extends DCLogic {
     const op = PROJECTS.find(p => p.id === this.state.proj);
     const pi = this.state.projImg || 0;
     const mp = op ? {
-      title: op.title, desc: op.desc, sector: op.sector, cats: op.cats.join(' · '), img: P + op.imgs[pi], multi: op.imgs.length > 1,
+      title: op.title, desc: op.desc, sector: op.sector, cats: op.cats.join(' · '), img: P + op.imgs[pi], multi: op.imgs.length > 1, hasPage: !!op.page, page: op.page || '#',
       scope: op.scope.map(t => ({ t })),
       thumbs: op.imgs.map((f, i) => ({ src: P + f, border: i === pi ? '#C99A2E' : 'transparent', op: i === pi ? 1 : .6, onClick: () => this.setState({ projImg: i }) })),
       divs: op.divs.map(k => ({ name: byKey[k].name, color: byKey[k].accent })),
