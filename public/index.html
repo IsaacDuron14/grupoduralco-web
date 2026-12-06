@@ -811,7 +811,7 @@ class Component extends DCLogic {
         selectAndClose: () => this.setState({ active: i, menu: false }),
         toggle: () => this.setState({ active: isActive ? -1 : i }),
         quote: () => this.setState({ formDiv: d.key, submitted: false }),
-        qhref: d.key === 'cb' ? '/corebolt' : d.key === 'dc' ? '/proyecto' : '#cotizar',
+        qhref: ({ dc: '/proyecto', cb: '/corebolt', mt: '/mecatechn', ap: '/alidpart', gd: '/guacamaya' })[d.key] || '#cotizar',
       };
       byKey[d.key] = o;
       return o;

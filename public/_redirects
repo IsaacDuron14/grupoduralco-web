@@ -1,11 +1,5 @@
 /constructores /#constructores 302
 /constructores/ /#constructores 302
-/mecatechn /#mecatechn 302
-/mecatechn/ /#mecatechn 302
-/alidpart /#alidpart 302
-/alidpart/ /#alidpart 302
-/guacamaya /#guacamaya 302
-/guacamaya/ /#guacamaya 302
 /encuesta-prueba /encuesta 301
 /encuesta-prueba/ /encuesta 301
 /Encuesta /encuesta 301
@@ -26,3 +20,13 @@
 /Cotizar /cotizar 301
 /COTIZAR /cotizar 301
 /cotizacion /cotizar 301
+/Mecatechn /mecatechn 301
+/MECATECHN /mecatechn 301
+/Alidpart /alidpart 301
+/ALIDPART /alidpart 301
+/Guacamaya /guacamaya 301
+/GUACAMAYA /guacamaya 301
+/guacamaya-design /guacamaya 301
+/Guacamaya-Design /guacamaya 301
+/cotizador-piezas /mecatechn 301
+/cotizador-repuestos /alidpart 301
