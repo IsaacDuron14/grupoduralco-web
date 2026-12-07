@@ -206,3 +206,4 @@ footer a{color:#D3DAE0}
 .lb img{display:block;max-width:94vw;max-height:84vh;width:auto;height:auto;margin:0 auto}
 .lb p{color:#E6EDF2;text-align:center;margin:10px 0 0;font-size:15px}
 .lb button{position:fixed;top:12px;right:16px;background:none;border:0;color:#fff;font-size:40px;line-height:1;cursor:pointer}
+.hero .badge.mt{border-radius:14px;padding:12px 16px}.hero .badge.mt img{width:170px}@media(min-width:760px){.hero .badge.mt img{width:200px}}

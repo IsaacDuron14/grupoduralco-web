@@ -38,7 +38,7 @@ MT = dict(
     desc='Cotice piezas mecanizadas con Mecatechn: con plano, a partir de una muestra o con sus medidas. Mecanizado CNC y convencional en San Pedro Sula, Honduras.',
     ogt='Cotizador Mecatechn · Piezas mecanizadas a medida', ogd='Con plano, con la pieza de muestra o solo con medidas. Envíe su solicitud en línea.',
     theme='#0B2A40', css=':root{--acc:#2F6FB0;--acc2:#6E9FD2;--glow:rgba(110,159,210,.32);--ring:rgba(110,159,210,.25);--accd:#255C93}',
-    logo='<img class="logo" src="/assets/logos/mecatechn-dark-bg.png" alt="Mecatechn" width="753" height="604" style="width:150px">',
+    logo='<span class="badge mt"><img src="/assets/logos/mecatechn-original.png" alt="Mecatechn" width="600" height="481"></span>',
     k='COTIZADOR EN LÍNEA · MECANIZADO INDUSTRIAL',
     h1='Cuéntenos qué pieza necesita.<br><em>Nosotros la fabricamos.</em>',
     lead='Con plano, con la pieza de muestra o solo con medidas. Agregue una o varias piezas, adjunte fotos o planos y envíe su solicitud.',
