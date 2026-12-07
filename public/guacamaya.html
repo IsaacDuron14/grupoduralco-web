@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cotizador Guacamaya Design · Playgrounds, mobiliario urbano y grama sintética | Grupo Duralco</title>
+<meta name="description" content="Cotice playgrounds, mobiliario urbano, grama sintética y espacios recreativos con Guacamaya Design. Para municipalidades, escuelas, residenciales y empresas en Honduras y Centroamérica.">
+<link rel="canonical" href="https://www.grupoduralco.com/guacamaya">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.grupoduralco.com/guacamaya">
+<meta property="og:site_name" content="Grupo Duralco">
+<meta property="og:locale" content="es_HN">
+<meta property="og:title" content="Cotizador Guacamaya Design · Playgrounds y espacios recreativos">
+<meta property="og:description" content="Playgrounds, mobiliario urbano y grama sintética. Envíe su solicitud en línea.">
+<meta property="og:image" content="https://www.grupoduralco.com/assets/og-guacamaya.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B2A40">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/cotizador/cotizador.css?v=1">
+<style>:root{--acc:#0E8FCB;--acc2:#F28C28;--glow:rgba(242,140,40,.26);--ring:rgba(14,143,203,.22);--accd:#0B76A8}.hero{border-bottom:0;box-shadow:inset 0 -5px 0 0 transparent;position:relative}.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#1A9BD7 0 33%,#F26B21 33% 66%,#F6B21B 66%)}</style>
+</head>
+<body>
+<!-- Página generada por tools/cotizadores/build.py: los cambios se hacen allí -->
+<header><div class="bar">
+<a href="/"><img src="/assets/logo-grupo-duralco.png" alt="Grupo Duralco"></a>
+<nav><a href="/cotizar">Cotizar</a><a href="/mecanizado-cnc">Mecanizado CNC</a><a href="/repuestos-industriales">Repuestos industriales</a><a href="/mobiliario-urbano">Mobiliario urbano</a><a href="/nosotros">Historia</a><a href="/#contacto">Contacto</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+<div>
+<span class="badge"><img src="/assets/logos/guacamaya-design.png" alt="Guacamaya Design · Una vida llena de color y diversión" width="950" height="952"></span>
+<p class="k" style="margin-top:22px">COTIZADOR EN LÍNEA · DISEÑO Y ESPACIOS</p>
+<h1>Diseñemos su espacio.<br><em>Con color y seguridad.</em></h1>
+<p class="lead">Playgrounds, mobiliario urbano, grama sintética o un espacio recreativo completo. Cuéntenos qué necesita y adjunte fotos del lugar.</p>
+<div class="tags"><span>PLAYGROUNDS</span><span>MOBILIARIO URBANO</span><span>GRAMA SINTÉTICA</span></div>
+<p class="tel">WhatsApp: <a href="https://wa.me/50494405644" target="_blank" rel="noopener">+504 9440-5644</a> · Llamadas: <a href="tel:+50487610994">+504 8761-0994</a></p>
+</div>
+<div class="ph"><img src="/assets/fotos/gd-playground.jpeg" alt="Playground con grama sintética de colores instalado por Guacamaya Design" width="1024" height="832"></div>
+</div></section>
+
+<main>
+<div class="layout">
+<div>
+<div class="card" id="conf">
+<section class="pane">
+<div class="editing" id="ed"><span>Editando un producto de su cotización.</span><button type="button">Cancelar edición</button></div>
+<h2>¿Qué necesita?</h2>
+<p class="sub">Elija una opción. Puede agregar varias a la misma cotización.</p>
+<div id="tcards"></div>
+<p class="tip" id="tip"></p>
+<div class="flds" id="flds"></div>
+<div style="margin-top:16px"><label class="f" for="obs" id="lab-obs">Observaciones</label><textarea id="obs" maxlength="600"></textarea></div>
+<p class="err" id="a-err" role="alert"></p>
+<button type="button" class="btn add" id="a-add">+ Agregar a mi cotización</button>
+<p class="okmsg" id="a-ok" role="status"></p>
+</section>
+</div>
+</div>
+
+<aside class="card cart" id="cart" aria-label="Mi cotización">
+<div class="hd"><b>Mi cotización</b><span id="cart-n">0</span></div>
+<ul id="cart-list"></ul>
+<div class="empty" id="cart-empty">Todavía no ha agregado nada. Complete los datos y presione <b>+ Agregar a mi cotización</b>.</div>
+<div class="ft"><a class="btn prim" href="#datos" style="text-decoration:none">Continuar con mis datos →</a></div>
+</aside>
+</div>
+
+<section class="sec" id="datos">
+<div class="card">
+<h2>Resumen de su cotización</h2>
+<p class="hint" style="margin:0">Sin precios: nuestro equipo le enviará la cotización.</p>
+<table class="res" id="res"><thead><tr><th>Producto</th><th>Detalle</th><th class="q">Cantidad</th></tr></thead><tbody></tbody></table>
+<p class="hint" id="res-empty">Aún no hay nada en su cotización.</p>
+
+<h2 style="margin-top:30px">Sus datos</h2>
+<div class="grid2" style="margin-top:12px">
+<div class="full"><label class="f" for="c-nom">Nombre o empresa <span class="req">*</span></label><input type="text" id="c-nom" maxlength="120" autocomplete="organization"></div>
+<div><label class="f" for="pais">País del proyecto <span class="req">*</span></label><select id="pais"><option>Honduras</option><option>Guatemala</option><option>El Salvador</option><option>Nicaragua</option><option>Otro país</option></select>
+<div id="pais_otro_w" hidden style="margin-top:8px"><input type="text" id="pais_otro" maxlength="60" placeholder="Escriba el país" aria-label="Otro país"></div></div>
+<div><label class="f" for="depto"><span id="depto_lab">Departamento</span> <span class="req">*</span></label><select id="depto"><option value="">Seleccione</option></select><input type="text" id="depto_txt" maxlength="60" hidden aria-label="Estado, provincia o región"></div>
+<div class="full"><label class="f" for="ciudad_sel">Ciudad o municipio <span class="req">*</span></label><select id="ciudad_sel"><option value="">Primero elija el departamento</option></select><input type="text" id="ciudad" maxlength="60" hidden style="margin-top:8px" placeholder="Escriba la ciudad, municipio o aldea" aria-label="Ciudad"></div>
+<div><label class="f" for="c-tel">WhatsApp <span class="req">*</span></label><div class="telw"><span id="c-pre">+504</span><input type="text" id="c-tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="9999-9999"></div></div>
+<div><label class="f" for="c-mail">Correo electrónico <span class="req">*</span></label><input type="email" id="c-mail" maxlength="100" inputmode="email" autocomplete="email" placeholder="nombre@empresa.com"></div>
+<div class="full"><label class="f">¿Para cuándo lo necesita? <span class="req">*</span></label>
+<div class="seg" id="plazo" role="radiogroup" aria-label="Plazo"><label><input type="radio" name="plazo" value="15"><span>15 días</span></label><label><input type="radio" name="plazo" value="30"><span>30 días</span></label><label><input type="radio" name="plazo" value="45"><span>45 días</span></label><label><input type="radio" name="plazo" value="60"><span>60 días</span></label><label><input type="radio" name="plazo" value="90"><span>90 días</span></label><label><input type="radio" name="plazo" value="120"><span>120 días</span></label></div><p class="hint" id="plazo-f"></p></div>
+<div class="full"><label class="f" for="c-obs">Observaciones generales <small>(opcional)</small></label><textarea id="c-obs" maxlength="800" placeholder="Ej.: horario de entrega, nombre del proyecto"></textarea></div>
+<div class="full"><label class="f">Fotos del lugar, planos o diseños <small>(opcional · JPG, PNG, PDF, DWG o Excel · hasta 3 archivos de 10 MB)</small></label>
+<label class="drop" id="drop"><input type="file" id="files" accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png,.heic,.xls,.xlsx" multiple><b>＋ Adjuntar archivos</b><span>o tome una foto desde su celular</span></label>
+<ul class="flist" id="flist"></ul><p class="err" id="ferr" role="alert"></p></div>
+</div>
+<label class="consent"><input type="checkbox" id="acepto"><span>Autorizo a Grupo Duralco a usar estos datos para atender mi solicitud y contactarme por teléfono, WhatsApp o correo. <span class="req">*</span></span></label>
+<p class="err" id="c-err" role="alert"></p>
+<div class="sendrow" id="sendrow">
+<button type="button" class="btn wa" id="send-wa" data-n="50494405644">Cotizar por WhatsApp</button>
+<button type="button" class="btn prim" id="send">Cotizar por correo →</button>
+<p class="sendh">¿Prefiere llamar? <a href="tel:+50487610994">+504 8761-0994</a> · <a href="mailto:ventas@grupoduralco.com">ventas@grupoduralco.com</a></p>
+</div>
+<p class="err" id="send-err" role="alert"><b>No se pudo enviar.</b> Revise su conexión e intente de nuevo, o use el botón Cotizar por WhatsApp.</p>
+<div class="done" id="done" role="status"><h3>¡Solicitud recibida!</h3><p><span id="done-via"></span>Su número de folio es <b id="folio"></b>. El equipo de Guacamaya Design le enviará su cotización pronto.</p></div>
+</div>
+</section>
+</main>
+
+<div class="mbar" id="mbar"><span><b id="mbar-n">0</b> en su cotización</span><a href="#datos">Ver cotización</a></div>
+
+<footer><div class="wrap">
+<span>Grupo Duralco desde 2018 · Guacamaya Design · San Pedro Sula, Honduras</span>
+<span><a href="mailto:ventas@grupoduralco.com">ventas@grupoduralco.com</a> · <a href="https://wa.me/50494405644" target="_blank" rel="noopener">WhatsApp +504 9440-5644</a> · <a href="tel:+50487610994">+504 8761-0994</a></span>
+</div></footer>
+
+<script>window.COT={"division":"Guacamaya","brand":"Guacamaya Design","prefix":"GD","itemWord":"producto","listTitle":"Solicitud","placeWord":"Lugar del proyecto","urgentText":"","ext":"pdf|dwg|dxf|jpe?g|png|heic|xlsx?","filesNote":"(Tengo fotos del lugar para enviar por este medio)","types":[{"k":"playground","n":"Playground","sub":"Juegos infantiles y gimnasios al aire libre","ic":"<path d=\"M7 42V15l8-8 8 8v27\"/><path d=\"M7 23h16M7 31h16\"/><path d=\"M23 19l15 21h5\"/>","tip":"Adjunte al final fotos del lugar y, si las tiene, las medidas del área.","prodFrom":"juego","qty":{"label":"Cantidad","unit":"unid.","ph":"Ej.: 1"},"fields":[{"id":"juego","type":"select","label":"Tipo de juego","req":true,"nodesc":true,"full":true,"options":["Juego modular (torres, resbaladeros y escaladores)","Columpios","Resbaladero","Sube y baja","Carrusel","Juegos de resorte","Gimnasio al aire libre","Otro"],"other":"Otro","otherPh":"¿Qué juego?"},{"id":"edad","type":"seg","label":"Edades","options":["2 a 5 años","5 a 12 años","Todas las edades"],"d":"Edades"},{"id":"mat","type":"seg","label":"Material","options":["Metal","Plástico","Metal y plástico","Recomiéndenme"],"d":"Material"},{"id":"piso","type":"seg","label":"Piso de seguridad","options":["Grama sintética","Piso de caucho","Ya tengo piso","Recomiéndenme"],"d":"Piso"},{"id":"inst","type":"seg","label":"Instalación","req":true,"options":["Con instalación","Solo suministro"],"d":""}],"obsPh":"Ej.: colores, cantidad de niños, detalles del lugar"},{"k":"mobiliario","n":"Mobiliario urbano","sub":"Bancas, basureros, pérgolas, bebederos y más","ic":"<path d=\"M8 15h32v7H8z\"/><path d=\"M5 22h38M8 28h32M10 28v13M38 28v13\"/>","tip":"Si quiere el mobiliario con el logo o los colores de su institución, indíquelo abajo.","prodFrom":"prod","qty":{"label":"Cantidad","unit":"unid.","ph":"Ej.: 12"},"fields":[{"id":"prod","type":"select","label":"Producto","req":true,"nodesc":true,"options":["Bancas","Mesas con bancas","Basureros","Bebederos","Bicicleteros","Pérgolas o glorietas","Jardineras o maceteros","Bolardos","Rótulos y señalización","Otro"],"other":"Otro","otherPh":"¿Qué producto?"},{"id":"lugar","type":"select","label":"Para","opt":true,"options":["Parque o plaza","Escuela o colegio","Residencial","Empresa o comercio","Otro"],"d":"Para"},{"id":"mat","type":"seg","label":"Material","options":["Metal","Concreto","Madera plástica","Combinado","Recomiéndenme"],"d":"Material"},{"id":"pers","type":"seg","label":"¿Personalizado?","options":["Sí, con logo o colores","No"],"d":"Personalizado"},{"id":"inst","type":"seg","label":"Instalación","req":true,"options":["Con instalación","Solo suministro"],"d":""}],"obsPh":"Ej.: colores, cantidad de niños, detalles del lugar"},{"k":"grama","n":"Grama sintética","sub":"Canchas, áreas de juego y jardines","ic":"<path d=\"M4 41h40\"/><path d=\"M8 41l-2-12M12 41l1-15M16 41l-2-10M20 41l2-15M24 41l-1-12M28 41l2-15M32 41l-2-10M36 41l1-15M40 41l2-12\"/>","tip":"¿No sabe el área? Multiplique el largo por el ancho en metros. Adjunte fotos del lugar al final.","prodFrom":"uso","prodPre":"Grama sintética ·","qty":{"label":"Área aproximada","small":"m²","unit":"m²","ph":"Ej.: 600","inDesc":"Área"},"fields":[{"id":"uso","type":"select","label":"Uso","req":true,"nodesc":true,"options":["Cancha de fútbol","Cancha multiuso","Cancha de pádel","Área de juegos infantiles","Jardín o decoración","Otro"],"other":"Otro","otherPh":"¿Para qué uso?"},{"id":"base","type":"seg","label":"Superficie actual","options":["Tierra","Concreto","Grama natural","Base ya preparada","No sé"],"d":"Superficie actual"},{"id":"dem","type":"seg","label":"¿Con demarcación de cancha?","options":["Sí","No"],"d":"Demarcación","show":{"f":"uso","v":["Cancha de fútbol","Cancha multiuso","Cancha de pádel"]}},{"id":"inst","type":"seg","label":"Instalación","req":true,"options":["Con instalación","Solo suministro"],"d":""}],"obsPh":"Ej.: colores, cantidad de niños, detalles del lugar"},{"k":"espacio","n":"Espacio completo","sub":"Parque, cancha o área recreativa llave en mano","ic":"<circle cx=\"14\" cy=\"15\" r=\"8\"/><path d=\"M14 23v19M4 42h40M27 42V29h13v13M27 29l6.5-6 6.5 6\"/>","tip":"Lo diseñamos con usted. Si el proyecto necesita obra civil o estructura metálica, trabajamos junto a Duralco Constructores.","prodFrom":"tipo","qty":{"label":"Área aproximada","small":"m²","unit":"m²","ph":"Ej.: 1200","inDesc":"Área"},"obsPh":"Ej.: cuántas personas lo usarán, qué hay ahora en el terreno","fields":[{"id":"tipo","type":"select","label":"Tipo de espacio","req":true,"nodesc":true,"options":["Parque infantil","Cancha deportiva","Área recreativa comunitaria","Gimnasio al aire libre","Otro"],"other":"Otro","otherPh":"¿Qué espacio?"},{"id":"para","type":"select","label":"Para","opt":true,"options":["Municipalidad","Escuela o colegio","Residencial","Empresa","Iglesia o comunidad","Otro"],"d":"Para"},{"id":"inc","type":"multi","label":"¿Qué debe incluir?","req":true,"d":"Incluye","options":["Diseño","Juegos infantiles","Grama sintética","Mobiliario urbano","Techado o estructura metálica","Iluminación","Piso de concreto u obra civil","Cerco perimetral"]},{"id":"etapa","type":"seg","label":"Etapa","options":["Es una idea","Tengo diseño o planos","Tengo presupuesto aprobado"],"d":"Etapa"}]}]};</script>
+<script src="/assets/cotizador/cotizador.js?v=1"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d0ade7acc1494fb68388a378ce63b9bd"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
