@@ -98,7 +98,7 @@
       li.innerHTML='<span class="n"></span><span class="q"></span><span class="d"></span><span class="ac"><button type="button">Editar</button><button type="button" class="rm">Quitar</button></span>';
       li.children[0].textContent=it.prod;li.children[1].textContent='× '+qtxt(it);li.children[2].textContent=it.desc;
       li.querySelector('button').addEventListener('click',function(){edit(i);});
-      li.querySelector('.rm').addEventListener('click',function(){cart.splice(i,1);if(editIdx===i)endEdit();render();});
+      li.querySelector('.rm').addEventListener('click',function(){cart.splice(i,1);if(editIdx===i)endEdit();else if(editIdx>i)editIdx--;render();});
       ul.appendChild(li);});
     $('cart-n').textContent=cart.length;$('mbar-n').textContent=cart.length;$('cart-empty').hidden=cart.length>0;
     $('mbar').className='mbar'+(cart.length?' on':'');
