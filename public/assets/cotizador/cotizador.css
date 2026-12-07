@@ -190,3 +190,19 @@ footer a{color:#D3DAE0}
 .hero .badge img{width:150px;height:auto;display:block}
 @media(min-width:760px){.hero .badge img{width:180px}}
 @media(max-width:639px){.tcards.n3 .tc:last-child{grid-column:1 / -1}}
+
+/* Galería de trabajos */
+.gal{background:#fff;border-bottom:1px solid #E3E8EC}
+.gal .wrap{max-width:1240px;margin:0 auto;padding:30px 20px 34px}
+.gal h2{font-family:Manrope,sans-serif;font-weight:800;font-size:24px;letter-spacing:-.02em;margin:0;color:#0B1F30}
+.gal .sub{margin:6px 0 18px;color:#5B6B78;font-size:15px}
+.gal-grid{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.gal-grid a{display:block;scroll-snap-align:start;aspect-ratio:4/3;overflow:hidden;background:#E9EEF2}
+.gal-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.gal-grid a:hover img{transform:scale(1.04)}
+@media(min-width:760px){.gal-grid{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-auto-columns:auto;overflow:visible}}
+.lb{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh}
+.lb::backdrop{background:rgba(5,15,25,.88)}
+.lb img{display:block;max-width:94vw;max-height:84vh;width:auto;height:auto;margin:0 auto}
+.lb p{color:#E6EDF2;text-align:center;margin:10px 0 0;font-size:15px}
+.lb button{position:fixed;top:12px;right:16px;background:none;border:0;color:#fff;font-size:40px;line-height:1;cursor:pointer}

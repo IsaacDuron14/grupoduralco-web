@@ -43,7 +43,19 @@ MT = dict(
     h1='Cuéntenos qué pieza necesita.<br><em>Nosotros la fabricamos.</em>',
     lead='Con plano, con la pieza de muestra o solo con medidas. Agregue una o varias piezas, adjunte fotos o planos y envíe su solicitud.',
     tags=['MECANIZADO CNC', 'CONVENCIONAL', 'INGENIERÍA INVERSA'],
-    photo=('/assets/fotos/hero-haas.jpeg', 'Centro de mecanizado CNC HAAS de Mecatechn', 1200, 560),
+    photo=('/assets/fotos/mecatechn/operador-haas.jpg', 'Operador de Mecatechn programando un centro de mecanizado CNC HAAS', 1400, 1050),
+    galTitle='Trabajos de Mecatechn', galSub='Piezas fabricadas en nuestro taller de San Pedro Sula.',
+    gallery=[
+        ('torno-cnc', 'Pieza de aluminio en el torno CNC'),
+        ('piezas-aluminio-acero', 'Lote de piezas mecanizadas en aluminio, acero inoxidable y bronce'),
+        ('polea-duralco', 'Polea de 6 canales con buje cónico fabricada por Mecatechn'),
+        ('catarinas', 'Catarinas (sprockets) fabricadas a medida'),
+        ('polea-nueva-vs-original', 'Polea nueva fabricada junto a la original desgastada (ingeniería inversa)'),
+        ('fresado-refrigerante', 'Fresado CNC con refrigerante'),
+        ('piezas-inoxidable', 'Piezas de acero inoxidable recién mecanizadas'),
+        ('pines-acero', 'Pines de acero mecanizados'),
+        ('roscado', 'Pieza roscada en el torno CNC'),
+    ],
     tabTitle='Piezas', tabSub='¿Con qué información cuenta? Elija una opción y describa la pieza.',
     itemWord='pieza', listTitle='Piezas', placeWord='Entrega', plazoLabel='¿Para cuándo necesita las piezas?',
     plazos=[7, 15, 30, 45, 60, 90], urgent='Es urgente: tengo un equipo detenido', urgentText='equipo detenido',
@@ -204,6 +216,20 @@ GD = dict(
 
 E = html.escape
 
+def gallery(c):
+    if not c.get('gallery'):
+        return ''
+    items = ''.join(f'<a href="/assets/fotos/mecatechn/{f}.jpg" data-cap="{E(a)}"><img src="/assets/fotos/mecatechn/{f}.jpg" alt="{E(a)}" loading="lazy" decoding="async"></a>' for f, a in c['gallery'])
+    return f'''<section class="gal" aria-label="{E(c['galTitle'])}"><div class="wrap">
+<h2>{E(c['galTitle'])}</h2><p class="sub">{E(c['galSub'])}</p>
+<div class="gal-grid">{items}</div>
+</div></section>
+<dialog class="lb" id="lb"><button type="button" aria-label="Cerrar">×</button><img alt=""><p></p></dialog>
+<script>(function(){{var d=document.getElementById('lb');if(!d.showModal)return;var im=d.querySelector('img'),p=d.querySelector('p');
+document.querySelectorAll('.gal-grid a').forEach(function(a){{a.addEventListener('click',function(e){{e.preventDefault();im.src=a.href;im.alt=p.textContent=a.getAttribute('data-cap');d.showModal();}});}});
+d.addEventListener('click',function(e){{if(e.target!==im)d.close();}});}})();</script>
+'''
+
 def page(c):
     cfg = {k: c[k] for k in ['division', 'brand', 'prefix', 'itemWord', 'listTitle', 'placeWord', 'urgentText', 'ext', 'filesNote']}
     cfg['types'] = c['types']
@@ -254,7 +280,7 @@ def page(c):
 </div>
 <div class="ph"><img src="{ph[0]}" alt="{E(ph[1])}" width="{ph[2]}" height="{ph[3]}"></div>
 </div></section>
-
+{gallery(c)}
 <main>
 <div class="layout">
 <div>
