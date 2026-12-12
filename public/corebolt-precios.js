@@ -54,6 +54,8 @@
     var q=r.q||1;b.className='cbp';
     b.innerHTML='<span>Precio venta sin ISV: <b>'+L(r.u)+'</b> c/u</span><span>ISV 15%: '+L(r.u*isv)+'</span><span class="tl">Total '+(q>1?'('+q.toLocaleString('es-HN')+') ':'')+L(r.u*q*(1+isv))+'</span>'+(r.f.length?'<span class="cbp-note">Sin incluir: '+r.f.join(', ')+'</span>':'');}
   function todo(){for(var k in FN)try{pinta(k);}catch(e){}}
+  // Precios al día: Corebolt los publica en la hoja; si no responde, quedan los de respaldo de arriba.
+  try{fetch('https://script.google.com/macros/s/AKfycbzvH9NaqBD5tebCbNEPKoB95Akv_5aLJEGtsTLUs8VZQ4TGU-UBazB1cnTntjngymREfQ/exec?accion=precios').then(function(r){return r.json();}).then(function(j){var n=j&&j.ok&&j.precios;if(!n||!n.b||!n.p||!n.t||!Object.keys(n.b).length)return;PW.b=n.b;PW.p=n.p;PW.t=n.t;if(n.isv>0)PW.isv=n.isv;PW.corte=Number(n.corte)||0;PW.generado=n.generado||j.actualizado||'';todo();}).catch(function(){});}catch(e){}
   ['input','change','click'].forEach(function(ev){document.getElementById('conf').addEventListener(ev,function(){setTimeout(todo,0);});});
   // Precios del carrito: se toma el precio del formulario al presionar Agregar / Guardar
   var byDesc={},pend=null;
