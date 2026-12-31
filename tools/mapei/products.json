@@ -1,0 +1,26 @@
+{
+ "marca": "MAPEI",
+ "categorias": [
+  {"id":"pisos","nombre":"Pisos industriales","icono":"floor","resumen":"Sistema epóxico para pisos de planta, bodega y taller."},
+  {"id":"grouts","nombre":"Grouts y anclajes estructurales","icono":"anchor","resumen":"Rellenos de precisión para bases de maquinaria y placas de anclaje."},
+  {"id":"juntas","nombre":"Sellado de juntas","icono":"joint","resumen":"Respaldo y sellador para juntas de piso y estructura."},
+  {"id":"reparacion","nombre":"Reparación y nivelación de concreto","icono":"repair","resumen":"Adhesivo epóxico y mortero de secado rápido."},
+  {"id":"impermeabilizacion","nombre":"Impermeabilización","icono":"drop","resumen":"Bandas para sistemas de impermeabilización."}
+ ],
+ "productos": [
+  {"slug":"planigrout-728","nombre":"Planigrout 728","presentacion":"25 kg","cat":"grouts","aplicacion":"Grout de precisión para bases de maquinaria y placas de anclaje","sistema":["anclaje"]},
+  {"slug":"mapeflex-pu-50-sl","nombre":"Mapeflex PU 50 SL","presentacion":"600 ml","cat":"juntas","aplicacion":"Sellador de poliuretano autonivelante","sistema":["juntas"]},
+  {"slug":"mapefloor-i-300-sl","nombre":"Mapefloor I 300 SL","presentacion":"Kit de 20 kg","cat":"pisos","aplicacion":"Revestimiento epóxico industrial","sistema":["pisos"]},
+  {"slug":"primer-sn","nombre":"Primer SN","presentacion":"Kit de 20 kg","cat":"pisos","aplicacion":"Imprimador epóxico bicomponente","sistema":["pisos"]},
+  {"slug":"eporip","nombre":"Eporip","presentacion":"Kit de 2 kg","cat":"reparacion","aplicacion":"Adhesivo epóxico para concreto","sistema":[]},
+  {"slug":"topcem-pronto","nombre":"Topcem Pronto","presentacion":"25 kg","cat":"reparacion","aplicacion":"Mortero premezclado de secado rápido","sistema":[]},
+  {"slug":"mapeband-easy","nombre":"Mapeband Easy","presentacion":"10 m × 13 cm","cat":"impermeabilizacion","aplicacion":"Banda para sistemas de impermeabilización","sistema":[]},
+  {"slug":"mapefoam","nombre":"Mapefoam","presentacion":"3/8 pulgadas","cat":"juntas","aplicacion":"Cordón de respaldo para juntas","sistema":["juntas"]},
+  {"slug":"mapecolor-paste","nombre":"Mapecolor Paste","presentacion":"0.7 kg","cat":"pisos","aplicacion":"Pigmento para sistemas epóxicos","sistema":["pisos"],"colores":[{"ral":"RAL 7035","nombre":"Gris claro"},{"ral":"RAL 1003","nombre":"Amarillo señalización"}]}
+ ],
+ "sistemas": [
+  {"id":"pisos","nombre":"Sistema de pisos epóxicos industriales","productos":["primer-sn","mapefloor-i-300-sl","mapecolor-paste"],"extra":[],"texto":"Imprimador, revestimiento y pigmento para el piso de su planta o bodega."},
+  {"id":"juntas","nombre":"Sistema de sellado de juntas","productos":["mapefoam","mapeflex-pu-50-sl"],"extra":[],"texto":"Cordón de respaldo y sellador de poliuretano para juntas de piso."},
+  {"id":"anclaje","nombre":"Sistema de anclaje estructural","productos":["planigrout-728"],"extra":[{"nombre":"Pernos de anclaje COREBOLT","url":"/pernos-de-anclaje"},{"nombre":"Placas base","url":"/corebolt"}],"texto":"Pernos de anclaje COREBOLT, placas base y Planigrout 728 en un solo suministro."}
+ ]
+}
