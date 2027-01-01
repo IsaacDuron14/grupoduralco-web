@@ -80,6 +80,23 @@ CSS = BASECSS + """
 .note{background:#F1F5F9;border-left:3px solid #C99A2E;padding:12px 14px;font-size:14px;color:#26323C;margin:14px 0}
 .chipc{display:inline-flex;gap:8px;align-items:center;border:1px solid #B8C0C6;padding:6px 10px;font-size:13px;margin:0 6px 6px 0;background:#fff}
 .chipc b{width:14px;height:14px;display:inline-block;border:1px solid #6B7782}
+.tabs{background:#fff;border-bottom:1px solid #DDE3E8;position:sticky;top:0;z-index:20}
+.tabs .wrap{display:flex;gap:0;overflow-x:auto}
+.tb{display:flex;flex-direction:column;justify-content:center;padding:12px 20px;font-family:Manrope,sans-serif;font-weight:700;font-size:15px;color:#071626;border-bottom:3px solid transparent;white-space:nowrap}
+.tb b{display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;background:#0B4F9C;color:#fff;font-size:12px;margin-right:8px;float:left}
+.tb small{font-weight:400;font-size:12px;color:#4E5C68;margin-left:30px}
+.tb:hover{border-bottom-color:#C99A2E}.tb.q{margin-left:auto;align-self:center;background:#C99A2E;padding:10px 18px;border:0}
+.door{text-decoration:none;color:inherit}.door .nb{width:34px;height:34px;background:#0B4F9C;color:#fff;font-family:Manrope,sans-serif;font-weight:800;display:flex;align-items:center;justify-content:center}
+.door.alt{border-top-color:#C99A2E}.door.alt .nb{background:#C99A2E;color:#071626}.door .go{margin-top:auto;font-weight:700;color:#0B4F9C}
+.tg2{align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:#C99A2E}
+.sys .lb{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;color:#8FA3B5;margin:4px 0 -4px}
+.sys ul.inc{display:block}.sys ul.inc li{color:#F5F7F8;font-size:14px;padding:3px 0 3px 18px;position:relative}.sys ul.inc li:before{content:"";position:absolute;left:0;top:11px;width:8px;height:8px;background:#C99A2E}
+.proc ol{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;counter-reset:c}
+.proc li{counter-increment:c;border-top:3px solid #C99A2E;background:#12304A;padding:14px;display:flex;flex-direction:column;gap:4px}
+.proc li:before{content:"0" counter(c);font-family:'JetBrains Mono',monospace;color:#C99A2E;font-size:12px}
+.proc li b{font-family:Manrope,sans-serif;color:#fff}.proc li span{color:#B9C6D0;font-size:13px}
+.two.p4{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}.sc.dk .more a{border:1px solid #5D7388;color:#fff;background:transparent}.sc.dk .more a:hover{border-color:#C99A2E}
+.tb small{display:block}
 .draft{background:#C99A2E;color:#071626;text-align:center;font-size:13px;font-weight:700;padding:6px 10px}
 """
 
@@ -133,13 +150,31 @@ def sistema_card(s):
     return ('<div class="sys"><h3>%s</h3><p>%s</p><ul>%s</ul><a class="btn gold" href="%s" target="_blank" rel="noopener">Cotizar el sistema</a></div>') % (
             E(s['nombre']), E(s['texto']), items, wa(msg))
 
+PROYS = [
+ {"id":"pisos","nombre":"Piso epóxico industrial","sis":"pisos","texto":"Piso nuevo o renovado para planta, bodega o taller, con el sistema completo de imprimador, revestimiento y color.","incluye":["Asesoría técnica","Suministro del sistema","Aplicación por Duralco Constructores"]},
+ {"id":"anclaje","nombre":"Anclaje y base de maquinaria","sis":"anclaje","texto":"Bases de maquinaria y placas de anclaje resueltas en un solo suministro: pernos Corebolt, placas base y grout de precisión.","incluye":["Pernos y placas base Corebolt","Grout de precisión","Montaje con Duralco Constructores"]},
+ {"id":"juntas","nombre":"Sellado de juntas de piso","sis":"juntas","texto":"Juntas de piso selladas con cordón de respaldo y sellador de poliuretano autonivelante.","incluye":["Asesoría técnica","Suministro del sistema","Aplicación por Duralco Constructores"]},
+ {"id":"reparacion","nombre":"Reparación y nivelación de concreto","sis":None,"prods":["eporip","topcem-pronto"],"texto":"Reparación de concreto con adhesivo epóxico y mortero premezclado de secado rápido.","incluye":["Asesoría técnica","Suministro del material","Aplicación por Duralco Constructores"]},
+]
+
+def proyecto_card(x):
+    if x['sis']:
+        s = SYS[x['sis']]
+        chips = ''.join('<li><a href="/mapei/%s">%s</a></li>' % (k, E(PROD[k]['nombre'])) for k in s['productos'])
+        chips += ''.join('<li><a href="%s">%s</a></li>' % (e['url'], E(e['nombre'])) for e in s['extra'])
+    else:
+        chips = ''.join('<li><a href="/mapei/%s">%s</a></li>' % (k, E(PROD[k]['nombre'])) for k in x['prods'])
+    msg = 'Hola Grupo Duralco, quisiera cotizar un PROYECTO (línea MAPEI):\nTipo de proyecto: %s\nÁrea o medidas: \nUbicación del proyecto: \nNecesito: suministro e instalación' % x['nombre']
+    inc = ''.join('<li>%s</li>' % E(i) for i in x['incluye'])
+    return ('<div class="sys"><span class="tg2">PROYECTO</span><h3>%s</h3><p>%s</p><p class="lb">Productos</p><ul>%s</ul><p class="lb">Incluye</p><ul class="inc">%s</ul>'
+            '<a class="btn gold" href="%s" target="_blank" rel="noopener">Cotizar este proyecto</a></div>') % (E(x['nombre']), E(x['texto']), chips, inc, wa(msg))
+
 def build_index():
     cats = ''
     for c in D['categorias']:
         ps = [p for p in D['productos'] if p['cat'] == c['id']]
         cats += '<div class="catg" id="cat-%s" style="--n:%d"><h3>%s</h3><p>%s</p><div class="pg">%s</div></div>' % (c['id'], min(len(ps), 3), E(c['nombre']), E(c['resumen']), ''.join(pcard(p) for p in ps))
     opts = ''.join('<option>%s (%s)</option>' % (E(p['nombre']), E(p['presentacion'])) for p in D['productos'])
-    opts += ''.join('<option>%s</option>' % E(s['nombre']) for s in D['sistemas'])
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "MAPEI en Honduras: productos y proyectos para obra e industria",
            "url": BASE + "/mapei", "isPartOf": {"@id": BASE + "/#org"},
            "about": {"@type": "Brand", "name": "MAPEI"},
@@ -153,39 +188,45 @@ def build_index():
              '/mapei', ld)
     b = draft_bar() + HEADER + '''
 <section class="mh"><div class="wrap">
-<div class="lock"><span>GRUPO DURALCO</span><i></i>%s</div>
+<div class="lock"><span>GRUPO DURALCO</span><i></i>%(logo)s</div>
 <p class="kicker">SOLUCIONES ESPECIALIZADAS</p>
 <h1>MAPEI en Honduras: productos y proyectos para obra e industria</h1>
 <p class="lead">Suministro y soluciones profesionales MAPEI en Honduras: pisos epóxicos industriales, grout de precisión, sellado de juntas y reparación de concreto, con asesoría técnica y aplicación profesional.</p>
-<div class="cta"><a class="btn gold" href="#catalogo">Explorar productos</a><a class="btn ghost" href="#cotizar">Solicitar asesoría técnica</a></div>
+<div class="cta"><a class="btn gold" href="#productos">Explorar productos</a><a class="btn ghost" href="#cotizar">Solicitar asesoría técnica</a></div>
 </div></section>
-<section class="sc"><div class="wrap"><p class="kk">¿CÓMO QUIERE COMPRAR?</p><h2>Un producto o un proyecto completo</h2>
-<p class="sub">Si ya sabe qué necesita, elija su producto y cotice. Si tiene una obra o un problema, cuéntenos y le armamos el sistema completo.</p>
-<div class="two"><div class="door"><h3>Quiero un producto</h3><p>Elija el producto y la presentación, y cotice por WhatsApp con el mensaje ya armado.</p><a href="#catalogo">Ver el catálogo →</a></div>
-<div class="door"><h3>Tengo un proyecto</h3><p>Pisos, bases de maquinaria, juntas o reparaciones: le recomendamos el sistema y se lo suministramos, solo o con instalación.</p><a href="#sistemas">Ver los sistemas →</a></div></div></div></section>
-<section class="sc alt" id="catalogo"><div class="wrap"><p class="kk">SOLUCIONES POR APLICACIÓN</p><h2>Catálogo de productos</h2>
-<p class="sub">Línea inicial de nuestra importación directa desde México. Cada producto tiene su ficha con presentación, aplicaciones y cotización.</p><div class="cats">%s</div></div></section>
-<section class="sc dk" id="sistemas"><div class="wrap"><p class="kk">SISTEMAS INTEGRADOS</p><h2>Varios productos, un solo suministro</h2>
-<p class="sub">Combinamos los productos que trabajan juntos para que reciba todo en una sola cotización.</p><div class="two">%s</div></div></section>
-<section class="sc"><div class="wrap"><p class="kk">ASESORÍA TÉCNICA</p><h2>Le ayudamos a elegir bien</h2>
-<p class="sub">Antes de comprar, cuéntenos la superficie, el uso y las condiciones de la obra. Le orientamos sobre el producto y el sistema adecuados, basados en la documentación técnica oficial del fabricante.</p></div></section>
-<section class="sc alt"><div class="wrap"><p class="kk">SUMINISTRO E INSTALACIÓN</p><h2>Solo el material, o el proyecto terminado</h2>
-<p class="sub">Podemos suministrar el producto o entregarle el trabajo terminado con aplicación profesional. Para obra civil, estructuras y montajes industriales trabajamos con Duralco Constructores, y para anclajes y placas base con Corebolt.</p>
-<div class="more" style="margin:0"><a href="/proyecto">Duralco Constructores</a><a href="/pernos-de-anclaje">Pernos de anclaje Corebolt</a></div></div></section>
+<div class="tabs"><div class="wrap"><a href="#productos" class="tb"><b>1</b> Productos<small>Compre el material</small></a><a href="#proyectos" class="tb"><b>2</b> Proyectos a ejecutar<small>Le hacemos el trabajo</small></a><a href="#cotizar" class="tb q">Cotizar</a></div></div>
+<section class="sc" style="padding-bottom:20px"><div class="wrap"><p class="kk">DOS FORMAS DE TRABAJAR CON NOSOTROS</p><h2>¿Qué necesita usted?</h2>
+<div class="two"><a class="door" href="#productos"><span class="nb">1</span><h3>Productos</h3><p>Ya sé qué necesito. Elijo el producto y la presentación, y cotizo por WhatsApp con el mensaje ya armado.</p><span class="go">Ver el catálogo →</span></a>
+<a class="door alt" href="#proyectos"><span class="nb">2</span><h3>Proyectos a ejecutar</h3><p>Tengo un piso, una base de maquinaria, juntas o concreto por resolver. Me recomiendan el sistema y lo ejecutan, con suministro e instalación.</p><span class="go">Ver los proyectos →</span></a></div></div></section>
+<section class="sc alt" id="productos"><a id="catalogo"></a><div class="wrap"><p class="kk">1 · PRODUCTOS</p><h2>Catálogo de productos</h2>
+<p class="sub">Compre el material. Línea inicial de nuestra importación directa desde México, organizada por aplicación. Cada producto tiene su ficha con presentación, aplicación y cotización.</p>%(cats)s</div></section>
+<section class="sc dk" id="proyectos"><a id="sistemas"></a><div class="wrap"><p class="kk">2 · PROYECTOS A EJECUTAR</p><h2>Le ejecutamos el trabajo, de la asesoría a la entrega</h2>
+<p class="sub">Para quien prefiere recibir el trabajo terminado. Combinamos los productos que funcionan juntos y, con Duralco Constructores y Corebolt, suministramos e instalamos.</p>
+<div class="two p4">%(proys)s</div>
+<div class="proc"><p class="kk" style="margin-top:34px">CÓMO TRABAJAMOS UN PROYECTO</p><ol><li><b>Asesoría</b><span>Conocemos la superficie, el uso y las condiciones de la obra.</span></li><li><b>Propuesta</b><span>Le recomendamos el sistema y cotizamos material e instalación.</span></li><li><b>Suministro</b><span>Entregamos los productos en su proyecto.</span></li><li><b>Aplicación</b><span>Ejecutamos el trabajo con personal de Duralco Constructores.</span></li><li><b>Entrega</b><span>Revisamos el trabajo terminado con usted.</span></li></ol></div>
+<div class="more" style="margin:26px 0 0"><a href="/proyecto">Duralco Constructores</a><a href="/pernos-de-anclaje">Pernos de anclaje Corebolt</a></div></div></section>
 <section class="sc" id="cotizar"><div class="wrap"><p class="kk">SOLICITUD DE COTIZACIÓN</p><h2>Cuéntenos qué necesita</h2>
 <p class="sub">Complete los datos y abrimos WhatsApp con su solicitud lista. También puede escribir a <a href="mailto:ventas@grupoduralco.com" style="text-decoration:underline">ventas@grupoduralco.com</a>.</p>
-<form class="fm" id="qf"><label>Producto o sistema<select id="q-prod">%s</select></label>
-<div class="fr2"><label>Cantidad requerida<input id="q-cant" placeholder="Ej. 20 sacos"></label><label>Ubicación del proyecto<input id="q-ubi" placeholder="Ciudad o colonia"></label></div>
+<form class="fm" id="qf"><label>¿Qué quiere cotizar?<select id="q-tipo"><option value="p">Un producto</option><option value="y">Un proyecto a ejecutar</option></select></label>
+<label><span id="q-lp">Producto</span><select id="q-prod">%(optp)s</select></label>
+<div class="fr2"><label><span id="q-lc">Cantidad requerida</span><input id="q-cant" placeholder="Ej. 20 sacos"></label><label>Ubicación del proyecto<input id="q-ubi" placeholder="Ciudad o colonia"></label></div>
 <label>Necesito<select id="q-serv"><option>Suministro</option><option>Suministro e instalación</option></select></label>
 <button class="btn wa" type="submit">Enviar por WhatsApp</button></form></div></section>
-''' % (logo_mapei(), cats, ''.join(sistema_card(s) for s in D['sistemas']), opts)
+''' % {'logo': logo_mapei(), 'cats': cats, 'proys': ''.join(proyecto_card(x) for x in PROYS), 'optp': opts}
     b += FOOT + '''
 <script>
-(function(){var f=document.getElementById('qf');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();
-var t='Hola Grupo Duralco, quisiera cotizar (línea MAPEI):\\nProducto: '+document.getElementById('q-prod').value+'\\nCantidad: '+document.getElementById('q-cant').value+'\\nUbicación del proyecto: '+document.getElementById('q-ubi').value+'\\nNecesito: '+document.getElementById('q-serv').value;
+(function(){var f=document.getElementById('qf');if(!f)return;
+var P=%s,Y=%s,tp=document.getElementById('q-tipo'),pr=document.getElementById('q-prod');
+function fill(a){pr.innerHTML='';a.forEach(function(x){var o=document.createElement('option');o.textContent=x;pr.appendChild(o);});}
+function sync(){var y=tp.value==='y';fill(y?Y:P);document.getElementById('q-lp').textContent=y?'Tipo de proyecto':'Producto';document.getElementById('q-lc').textContent=y?'Área o medidas aproximadas':'Cantidad requerida';document.getElementById('q-cant').placeholder=y?'Ej. 300 m2':'Ej. 20 sacos';if(y)document.getElementById('q-serv').value='Suministro e instalación';}
+tp.addEventListener('change',sync);
+if(location.hash==='#cotizar-proyecto'){tp.value='y';}
+sync();
+f.addEventListener('submit',function(e){e.preventDefault();var y=tp.value==='y';
+var t='Hola Grupo Duralco, quisiera cotizar '+(y?'un PROYECTO':'un producto')+' (línea MAPEI):\\n'+(y?'Tipo de proyecto: ':'Producto: ')+pr.value+'\\n'+(y?'Área o medidas: ':'Cantidad: ')+document.getElementById('q-cant').value+'\\nUbicación del proyecto: '+document.getElementById('q-ubi').value+'\\nNecesito: '+document.getElementById('q-serv').value;
 window.open('https://wa.me/%s?text='+encodeURIComponent(t),'_blank','noopener');});})();
 </script>
-''' % WA + TAIL
+''' % (json.dumps(['%s (%s)' % (p['nombre'], p['presentacion']) for p in D['productos']], ensure_ascii=False), json.dumps([x['nombre'] for x in PROYS], ensure_ascii=False), WA) + TAIL
     open(os.path.join(PUB, 'mapei.html'), 'w', encoding='utf-8').write(h + b)
 
 def build_product(p):
