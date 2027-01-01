@@ -51,6 +51,7 @@ CSS = BASECSS + """
 .pcard{background:#fff;border:1px solid #DDE3E8;display:flex;flex-direction:column}
 .pcard .im{aspect-ratio:4/3;background:#E9EEF2;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;color:#4E5C68;font-family:Manrope,sans-serif;font-weight:700;font-size:15px}
 .pcard .im img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.gal{display:grid;gap:14px}.gal img{width:100%;height:auto;display:block;background:#fff;border:1px solid #DDE3E8}.gal .im{aspect-ratio:1/1;background:#E9EEF2;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:#4E5C68}
 .pcard .bd{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .pcard h4{font-family:Manrope,sans-serif;font-size:18px;margin:0}
 .pcard .pr{font-family:'JetBrains Mono',monospace;font-size:12px;color:#0B4F9C}
@@ -116,11 +117,21 @@ def logo_mapei():
     return '<span class="mk">MAPEI</span>'
 
 def img_block(p, cls=''):
-    for d in ('productos',):
+    """Tarjeta: foto original del producto; si no hay, la imagen publicitaria."""
+    for d in ('productos', 'publicidad'):
         rel = 'assets/mapei/%s/%s.jpg' % (d, p['slug'])
         if exists(rel):
             return '<img src="/%s" alt="%s, presentación %s" loading="lazy">' % (rel, E(p['nombre']), E(p['presentacion']))
     return E(p['nombre'])
+
+def gallery(p):
+    """Ficha: imagen publicitaria y foto original del producto."""
+    out = ''
+    for d, cap in (('publicidad', ''), ('productos', 'Presentación del producto')):
+        rel = 'assets/mapei/%s/%s.jpg' % (d, p['slug'])
+        if exists(rel):
+            out += '<img src="/%s" alt="%s, presentación %s" loading="lazy">' % (rel, E(p['nombre']), E(p['presentacion']))
+    return out or '<div class="im">%s</div>' % E(p['nombre'])
 
 def head(title, desc, path, ld, og='/assets/compartir.jpg?v=2'):
     robots = '<meta name="robots" content="noindex,nofollow">\n' if DRAFT else ''
@@ -265,7 +276,7 @@ def build_product(p):
     b = draft_bar() + HEADER + '''
 <main style="padding:36px 20px"><div class="wrap">
 <p class="crumb"><a href="/">Grupo Duralco</a> / <a href="/mapei">MAPEI</a> / %s</p>
-<div class="pd"><div class="im">%s</div><div>
+<div class="pd"><div class="gal">%s</div><div>
 <p class="kk">%s · MAPEI</p><h1>%s</h1>
 <table class="dl"><tr><td>Presentación</td><td>%s</td></tr><tr><td>Aplicación</td><td>%s</td></tr><tr><td>Categoría</td><td>%s</td></tr></table>
 %s%s%s%s
@@ -275,7 +286,7 @@ def build_product(p):
 </div></div>
 <section class="sc" style="padding:40px 0 0"><h2>Productos complementarios</h2><div class="pg">%s</div></section>
 </div></main>
-''' % (E(p['nombre']), img_block(p), E(cat['nombre']).upper(), E(p['nombre']), E(p['presentacion']), E(p['aplicacion']), E(cat['nombre']),
+''' % (E(p['nombre']), gallery(p), E(cat['nombre']).upper(), E(p['nombre']), E(p['presentacion']), E(p['aplicacion']), E(cat['nombre']),
        sistxt, colores, fbtn, fnote,
        ('<label>Color<select id="q-col">%s</select></label>' % ''.join('<option>%s — %s</option>' % (c['ral'], c['nombre']) for c in p['colores'])) if p.get('colores') else '',
        comps)
