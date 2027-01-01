@@ -47,6 +47,7 @@ CSS = BASECSS + """
 .door a{margin-top:auto;font-weight:700;color:#0B4F9C}
 .catg{margin:0 0 34px}.catg h3{font-family:Manrope,sans-serif;font-size:20px;margin:0 0 4px}.catg>p{margin:0 0 14px;color:#4E5C68}
 .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+@media(min-width:900px){.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:0 16px}.cats .catg{grid-column:span var(--n);display:flex;flex-direction:column}.cats .pg{grid-template-columns:repeat(var(--n),1fr);flex:1}}
 .pcard{background:#fff;border:1px solid #DDE3E8;display:flex;flex-direction:column}
 .pcard .im{aspect-ratio:4/3;background:#E9EEF2;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;color:#4E5C68;font-family:Manrope,sans-serif;font-weight:700;font-size:15px}
 .pcard .im img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
@@ -136,7 +137,7 @@ def build_index():
     cats = ''
     for c in D['categorias']:
         ps = [p for p in D['productos'] if p['cat'] == c['id']]
-        cats += '<div class="catg" id="cat-%s"><h3>%s</h3><p>%s</p><div class="pg">%s</div></div>' % (c['id'], E(c['nombre']), E(c['resumen']), ''.join(pcard(p) for p in ps))
+        cats += '<div class="catg" id="cat-%s" style="--n:%d"><h3>%s</h3><p>%s</p><div class="pg">%s</div></div>' % (c['id'], min(len(ps), 3), E(c['nombre']), E(c['resumen']), ''.join(pcard(p) for p in ps))
     opts = ''.join('<option>%s (%s)</option>' % (E(p['nombre']), E(p['presentacion'])) for p in D['productos'])
     opts += ''.join('<option>%s</option>' % E(s['nombre']) for s in D['sistemas'])
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "MAPEI en Honduras: productos y proyectos para obra e industria",
@@ -163,7 +164,7 @@ def build_index():
 <div class="two"><div class="door"><h3>Quiero un producto</h3><p>Elija el producto y la presentación, y cotice por WhatsApp con el mensaje ya armado.</p><a href="#catalogo">Ver el catálogo →</a></div>
 <div class="door"><h3>Tengo un proyecto</h3><p>Pisos, bases de maquinaria, juntas o reparaciones: le recomendamos el sistema y se lo suministramos, solo o con instalación.</p><a href="#sistemas">Ver los sistemas →</a></div></div></div></section>
 <section class="sc alt" id="catalogo"><div class="wrap"><p class="kk">SOLUCIONES POR APLICACIÓN</p><h2>Catálogo de productos</h2>
-<p class="sub">Línea inicial de nuestra importación directa desde México. Cada producto tiene su ficha con presentación, aplicaciones y cotización.</p>%s</div></section>
+<p class="sub">Línea inicial de nuestra importación directa desde México. Cada producto tiene su ficha con presentación, aplicaciones y cotización.</p><div class="cats">%s</div></div></section>
 <section class="sc dk" id="sistemas"><div class="wrap"><p class="kk">SISTEMAS INTEGRADOS</p><h2>Varios productos, un solo suministro</h2>
 <p class="sub">Combinamos los productos que trabajan juntos para que reciba todo en una sola cotización.</p><div class="two">%s</div></div></section>
 <section class="sc"><div class="wrap"><p class="kk">ASESORÍA TÉCNICA</p><h2>Le ayudamos a elegir bien</h2>
